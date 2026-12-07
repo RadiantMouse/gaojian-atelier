@@ -1,0 +1,23 @@
+# API Keys & Local Secrets (NEVER commit)
+key.txt
+key2.txt
+breeze_key.txt
+*key*.txt
+*.key
+.env
+.env.*
+
+# Personal runtime archives & local corpus paths
+gaojian/archive/
+gaojian/collection/
+gaojian/local_corpus/
+gaojian/library/corpus_folder.json
+gaojian/library/team.sqlite3*
+gaojian/library/*.sqlite3*
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db

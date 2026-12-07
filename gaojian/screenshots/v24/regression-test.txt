@@ -1,0 +1,4 @@
+first {'x': 57, 'y': 361.40625, 'width': 1326, 'height': 655} {'x': 894.75, 'y': 361.40625, 'width': 488.25, 'height': 655}
+mobile [350, 350]
+errors []
+edge cases, export, and print assertions passed

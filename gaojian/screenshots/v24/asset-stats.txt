@@ -1,0 +1,1 @@
+26 images: 29,045,490 → 2,709,560 bytes (90.7% reduction)

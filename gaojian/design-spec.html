@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稿见 · 设计规范 v1.0</title>
+<style>
+/* 本文档自身完全遵循稿见 Design Tokens —— 所有色值与 token 定义一一对应 */
+:root{
+  --bg:#14161a; --panel:#1c1f26; --panel2:#242835; --line:#2e3340;
+  --tx:#e8eaf0; --tx2:#9aa1b0; --tx3:#697180;
+  --brand:#3c3489; --brand-deep:#2e2870; --accent:#d85a30; --btn:#7c6ee0; --btn-hover:#8d80ea;
+  --purple:#a78bfa; --coral:#f8a58a; --blue:#7cb8f0; --teal:#5dcaa5; --red:#f09595; --amber:#fac775;
+  --role-chair:#534AB7; --role-reviewer:#993C1D; --role-method:#185FA5; --role-linguist:#0F6E56; --role-defender:#791F1F; --role-fallback:#5a5f6e;
+  --me-bg:#3a2f1a; --me-bd:#57451f; --me-tx:#f5e6c8; --me-name:#fac775; --me-av:#854F0B;
+  --paper:#f6f3ea; --paper-bd:#e2dccb; --paper-tx:#2e2e38; --paper-tx-strong:#23232e; --paper-tx-body:#33333e;
+  --paper-tx2:#6f6a5c; --paper-tx3:#8a8271; --paper-tx-faint:#a39b88; --paper-tx-quote:#5f5947;
+  --paper-dash:#d5cdb8; --paper-quote-bg:#efeadb; --paper-quote-bd:#cfc6ad;
+  --paper-fix-bg:#eef3ec; --paper-fix-tx:#22443a; --paper-act-bd:#c9c1ab;
+  --prio-high:#b03a2e; --prio-high-bd:#c8928a; --prio-mid:#a3762a; --prio-mid-bd:#d3b98a;
+  --prio-low:#0f6e56; --prio-low-bd:#8fc0ae;
+  --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:10px; --r-2xl:12px;
+  --shadow-pop:0 8px 28px rgba(0,0,0,.45); --shadow-card:0 6px 24px rgba(0,0,0,.35);
+  --font-sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-serif:'Noto Serif SC',Georgia,'Songti SC',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font:14px/1.7 var(--font-sans);padding:0 0 80px}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+/* 封面 */
+.cover{padding:64px 0 40px;border-bottom:1px dashed var(--paper-dash);margin-bottom:36px}
+.cover .badge{display:inline-block;font-size:11px;letter-spacing:2px;color:var(--tx3);border:1px solid var(--line);border-radius:3px;padding:2px 10px;margin-bottom:14px}
+.cover h1{font-size:32px;font-weight:500;letter-spacing:2px}
+.cover h1 b{color:var(--accent);font-weight:500}
+.cover p{color:var(--tx2);margin-top:10px;max-width:560px}
+/* 章节 */
+h2.sec{font-size:20px;font-weight:500;margin:44px 0 6px;display:flex;align-items:baseline;gap:10px}
+h2.sec .no{font-family:Georgia,serif;color:var(--accent);font-size:16px}
+.sec-sub{color:var(--tx3);font-size:13px;margin-bottom:18px}
+h3{font-size:14px;font-weight:500;color:var(--tx2);margin:22px 0 10px}
+p.note{font-size:13px;color:var(--tx2);margin:6px 0 14px}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:12px;color:var(--amber);font-family:Consolas,monospace}
+/* 色卡 */
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:132px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
+.sw .c{height:52px}
+.sw .i{padding:7px 10px;font-size:11px;line-height:1.5}
+.sw .i b{display:block;font-size:12px;font-weight:400;color:var(--tx)}
+.sw .i span{color:var(--tx3);font-family:Consolas,monospace}
+/* 表格 */
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0 16px}
+td,th{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+th{color:var(--tx2);font-weight:400;background:var(--panel)}
+td code{white-space:nowrap}
+/* 组件演示 */
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-2xl);padding:22px;margin:10px 0 6px}
+.demo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.btn{background:var(--btn);color:#fff;border:none;border-radius:var(--r-lg);padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--btn-hover)}
+.btn.ghost{background:transparent;color:var(--tx2);border:1px solid var(--line)}
+.btn.ghost:hover{color:var(--tx);border-color:#3d4454}
+.btn.tiny{padding:4px 12px;font-size:12px;border-radius:var(--r-md)}
+.avatar{width:34px;height:34px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.bubble{background:var(--panel2);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:10px 14px;max-width:420px;white-space:pre-wrap;font-size:14px}
+.bubble.me{background:var(--me-bg);border-color:var(--me-bd);border-radius:12px 4px 12px 12px;color:var(--me-tx)}
+.chipd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 14px;font-size:12px;color:var(--tx3)}
+.prio{font-size:11px;border:1px solid;border-radius:3px;padding:1px 8px;font-weight:500}
+.prio.high{color:var(--prio-high);border-color:var(--prio-high-bd)}
+.prio.mid{color:var(--prio-mid);border-color:var(--prio-mid-bd)}
+.prio.low{color:var(--prio-low);border-color:var(--prio-low-bd)}
+.iby{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#fff;border-radius:4px;padding:2px 9px}
+.iby i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+#toastd{background:#2c3140;border:1px solid var(--line);border-radius:8px;padding:9px 18px;font-size:13px;display:inline-block}
+input.dd{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-xl);color:var(--tx);padding:11px 14px;font:inherit;width:280px;outline:none}
+input.dd:focus{border-color:#4a5170}
+/* 纸面迷你示例（复用正式类名） */
+.report{background:var(--paper);border:1px solid var(--paper-bd);border-radius:6px;padding:18px 22px 14px;color:var(--paper-tx);box-shadow:var(--shadow-card);position:relative;max-width:620px}
+.report:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand) 0 42%,var(--accent) 42% 57%,var(--brand) 57% 100%);border-radius:6px 6px 0 0}
+.rp-brandline{display:flex;font-size:11px;letter-spacing:2px;color:var(--paper-tx3);margin-bottom:2px}
+.rp-title{font-family:var(--font-serif);font-size:21px;font-weight:600;color:var(--paper-tx-strong);margin-bottom:4px}
+.rp-stats{font-size:12px;color:var(--paper-tx2);margin-bottom:12px;display:flex;gap:14px}
+.rp-stats .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.iquote{font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--paper-tx-quote);background:var(--paper-quote-bg);border-left:3px solid var(--paper-quote-bd);padding:6px 10px 6px 12px;margin:0 0 8px 30px;border-radius:0 6px 6px 0}
+.iproblem{font-size:13.5px;margin:0 0 8px 30px;color:var(--paper-tx-body)}
+.ifix{font-size:13px;margin:0 0 4px 30px;background:var(--paper-fix-bg);border-left:3px solid var(--prio-low);padding:7px 10px;border-radius:0 6px 6px 0;color:var(--paper-fix-tx)}
+.ifix b{color:var(--prio-low);font-weight:600;margin-right:4px}
+.ihead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rp-num{font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--accent);min-width:30px}
+.rule{border-left:3px solid var(--btn);background:var(--panel2);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:var(--tx2);margin:8px 0}
+.rule b{color:var(--tx);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <span class="badge">GAOJIAN DESIGN SYSTEM · v1.0 · 2026-11-14</span>
+  <h1>稿见 设计规范<b>。</b></h1>
+  <p>深色评审工作台 + 米白审稿意见书。本规范是稿见唯一视觉依据：所有颜色、圆角、阴影均已收敛为 CSS Token（index.html 的 <code>:root</code>），新样式一律引用 <code>var()</code>，禁止新写字面色值。</p>
+</div>
+
+<h2 class="sec"><span class="no">01</span>设计原则</h2>
+<p class="sec-sub">四条原则决定每一个视觉决策</p>
+<div class="rule"><b>深色工作台，单一亮色面。</b>评审是长时间注视的群聊场景，全站深灰蓝底；唯一的亮色面是报告的"审稿意见书"——它是"打印出来的文书"，纸面感与深色群聊形成强对比，暗示"这是可以带走的正式结论"。</div>
+<div class="rule"><b>亮色点标记身份。</b>角色用「亮色名字 + 深色头像底」成对出现；作者（我方）是唯一的暖金色。颜色即身份，不看名字也能认出发言人。</div>
+<div class="rule"><b>品牌双色只有两个。</b>品牌紫 <code>#3C3489</code>（评审室、正式、可信赖）+ 品牌珊瑚 <code>#D85A30</code>（观点、锋利、热度）。logo 三线、报告顶条、序号都用这对组合，别处不得引入第三种"品牌色"。</div>
+<div class="rule"><b>口语、直接、短。</b>界面文案像群聊不像公文：按钮"出报告"不说"生成评审总结"，提示"先粘贴正文再开始"不说"请输入论文内容"。</div>
+
+<h2 class="sec"><span class="no">02</span>色彩系统</h2>
+<p class="sec-sub">五个家族，全部定义于 index.html 的 :root（唯一取色处）</p>
+
+<h3>2.1 灰阶 —— 工作台骨架</h3>
+<div class="swatches">
+  <div class="sw"><div class="c" style="background:var(--bg)"></div><div class="i"><b>--bg 页面底</b><span>#14161A</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--panel)"></div><div class="i"><b>--panel 面板</b><span>#1C1F26</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--panel2)"></div><div class="i"><b>--panel2 气泡/控件</b><span>#242835</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--line)"></div><div class="i"><b>--line 边框</b><span>#2E3340</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--tx)"></div><div class="i"><b>--tx 主文字</b><span>#E8EAF0</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--tx2)"></div><div class="i"><b>--tx2 次文字</b><span>#9AA1B0</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--tx3)"></div><div class="i"><b>--tx3 弱文字</b><span>#697180</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--focus)"></div><div class="i"><b>--focus 聚焦边</b><span>#4A5170</span></div></div>
+</div>
+
+<h3>2.2 品牌与行动</h3>
+<div class="swatches">
+  <div class="sw"><div class="c" style="background:var(--brand)"></div><div class="i"><b>--brand 品牌紫</b><span>#3C3489</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--brand-deep)"></div><div class="i"><b>--brand-deep 紫 hover</b><span>#2E2870</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--accent)"></div><div class="i"><b>--accent 品牌珊瑚</b><span>#D85A30</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--btn)"></div><div class="i"><b>--btn 主按钮</b><span>#7C6EE0</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--btn-hover)"></div><div class="i"><b>--btn-hover</b><span>#8D80EA</span></div></div>
+</div>
+<p class="note">顶栏"稿见"为 AI 生成的毛笔书法字图（<code>img/logo-calligraphy.webp</code>，透明底象牙白）——手写笔锋是字体的最高级形态，不再退回普通字体。</p>
+
+<h3>2.3 角色色 —— 亮色名字（color）+ 深色头像底（bg）成对使用</h3>
+<table>
+  <tr><th>角色</th><th>名字亮色</th><th>头像底</th><th>Token</th></tr>
+  <tr><td>主编（主持）</td><td><span style="color:var(--purple)">● #A78BFA</span></td><td><span style="color:var(--role-chair)">● #534AB7</span></td><td><code>--purple</code> + <code>--role-chair</code></td></tr>
+  <tr><td>审稿人（内容）</td><td><span style="color:var(--coral)">● #F8A58A</span></td><td><span style="color:var(--role-reviewer)">● #993C1D</span></td><td><code>--coral</code> + <code>--role-reviewer</code></td></tr>
+  <tr><td>方法论（逻辑）</td><td><span style="color:var(--blue)">● #7CB8F0</span></td><td><span style="color:var(--role-method)">● #185FA5</span></td><td><code>--blue</code> + <code>--role-method</code></td></tr>
+  <tr><td>语言编辑（表达）</td><td><span style="color:var(--teal)">● #5DCAA5</span></td><td><span style="color:var(--role-linguist)">● #0F6E56</span></td><td><code>--teal</code> + <code>--role-linguist</code></td></tr>
+  <tr><td>辩护人（反驳）</td><td><span style="color:var(--red)">● #F09595</span></td><td><span style="color:var(--role-defender)">● #791F1F</span></td><td><code>--red</code> + <code>--role-defender</code></td></tr>
+  <tr><td>作者（我方）</td><td><span style="color:var(--me-name)">● #FAC775</span></td><td><span style="color:var(--me-av)">● #854F0B</span></td><td><code>--me-name</code> + <code>--me-av</code></td></tr>
+</table>
+<p class="note">内置五角色配 AI 生成头像图（<code>img/av-*.png</code>，统一"发光 AI 学者"风格 + 角色色 rim light）；自定义角色用文字徽章（深底+首字）。头像圆形裁切，object-position 22% 聚焦面部。</p>
+<p class="note">自定义角色轮转色板（JS 常量 CUSTOM_BG / CUSTOM_FG，8 组循环）：<span style="color:#5B3FA8">●</span><span style="color:#1D5F8A">●</span><span style="color:#8A3F1D">●</span><span style="color:#2E7D4F">●</span><span style="color:#8A1D5F">●</span><span style="color:#3F6E1D">●</span><span style="color:#4B4B8A">●</span><span style="color:#7A5C1D">●</span>　新增内置角色时从这对色板取下一组，保证与现有一族气质一致。兜底徽章 <code>--role-fallback #5A5F6E</code>。</p>
+
+<h3>2.4 优先级与状态</h3>
+<div class="swatches">
+  <div class="sw"><div class="c" style="background:var(--prio-high)"></div><div class="i"><b>--prio-high 高</b><span>#B03A2E</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--prio-mid)"></div><div class="i"><b>--prio-mid 中</b><span>#A3762A</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--prio-low)"></div><div class="i"><b>--prio-low 低 / 改法</b><span>#0F6E56</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--danger)"></div><div class="i"><b>--danger 错误文案</b><span>#F09595</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--del)"></div><div class="i"><b>--del 删除操作</b><span>#E07A6A</span></div></div>
+</div>
+<p class="note">优先级色只在纸面（报告）上使用描边色签形式，描边色为同色系加灰：<code>--prio-high-bd #C8928A</code> / <code>--prio-mid-bd #D3B98A</code> / <code>--prio-low-bd #8FC0AE</code>。</p>
+
+<h3>2.5 纸面 —— 报告专用（全站唯一亮色面）</h3>
+<div class="swatches">
+  <div class="sw"><div class="c" style="background:var(--paper)"></div><div class="i"><b>--paper 纸底</b><span>#F6F3EA</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-bd)"></div><div class="i"><b>--paper-bd 纸边</b><span>#E2DCCB</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-tx)"></div><div class="i"><b>--paper-tx 正文</b><span>#2E2E38</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-tx-strong)"></div><div class="i"><b>--paper-tx-strong 标题</b><span>#23232E</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-quote-bg)"></div><div class="i"><b>--paper-quote-bg 引用块</b><span>#EFEADB</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-fix-bg)"></div><div class="i"><b>--paper-fix-bg 改法块</b><span>#EEF3EC</span></div></div>
+  <div class="sw"><div class="c" style="background:var(--paper-dash)"></div><div class="i"><b>--paper-dash 虚线</b><span>#D5CDB8</span></div></div>
+</div>
+
+<h2 class="sec"><span class="no">03</span>字体系统</h2>
+<p class="sec-sub">两族字体，克制使用</p>
+<table>
+  <tr><th></th><th>字体族</th><th>用途</th></tr>
+  <tr><td><b>界面</b></td><td><code>--font-sans</code><br>-apple-system, PingFang SC, Microsoft YaHei</td><td>全部 UI、气泡、表单。基础 14px / 行高 1.7</td></tr>
+  <tr><td><b>文书</b></td><td><code>--font-serif</code><br>Noto Serif SC, Georgia, Songti SC</td><td>仅报告标题与原文引用块——"印刷品"的隐喻</td></tr>
+  <tr><td><b>书法</b></td><td><code>--font-kai</code><br>Kaiti SC, STKaiti, KaiTi, 楷体</td><td>书卷点缀：轮次签（第N轮）、流程 chip、报告页脚格言。顶栏 logo 用书法字图（见 2.2）。楷体只做点缀不做正文</td></tr>
+</table>
+<table>
+  <tr><th>字号</th><th>用途</th><th>备注</th></tr>
+  <tr><td><b>34px</b></td><td>首页大标题"稿见"</td><td>字距 2px，配 52px logo</td></tr>
+  <tr><td><b>21px</b></td><td>报告标题"审稿意见书"</td><td>衬线 600</td></tr>
+  <tr><td><b>20px</b></td><td>报告序号 01/02</td><td>Georgia 700，珊瑚色</td></tr>
+  <tr><td><b>17px</b></td><td>顶栏 logo</td><td>字距 1px</td></tr>
+  <tr><td><b>14px</b></td><td>正文 / 气泡 / 按钮</td><td>基准</td></tr>
+  <tr><td><b>13–13.5px</b></td><td>次要正文、表单辅助</td><td></td></tr>
+  <tr><td><b>12px</b></td><td>角色名、chip、统计行</td><td></td></tr>
+  <tr><td><b>11px</b></td><td>优先级签、文书头、页脚</td><td>可读下限，不再更小</td></tr>
+</table>
+
+<h2 class="sec"><span class="no">04</span>圆角 · 阴影 · 层级</h2>
+<table>
+  <tr><th>Token</th><th>值</th><th>用途</th></tr>
+  <tr><td><code>--r-sm</code></td><td>4px</td><td>气泡的"嘴角"、优先级签、徽章</td></tr>
+  <tr><td><code>--r-md</code></td><td>6px</td><td>小按钮、报告容器、引用块圆角</td></tr>
+  <tr><td><code>--r-lg</code></td><td>8px</td><td>标准按钮、输入框、列表项</td></tr>
+  <tr><td><code>--r-xl</code></td><td>10px</td><td>输入条、chip、历史列表项</td></tr>
+  <tr><td><code>--r-2xl</code></td><td>12px</td><td>大气泡、抽屉浮层、论文输入框、@ 菜单</td></tr>
+  <tr><td><code>--r-round</code></td><td>50%</td><td>头像</td></tr>
+</table>
+<table>
+  <tr><th>Token</th><th>值</th><th>用途</th></tr>
+  <tr><td><code>--shadow-pop</code></td><td>0 8px 28px rgba(0,0,0,.45)</td><td>浮层（@ 选人菜单）</td></tr>
+  <tr><td><code>--shadow-card</code></td><td>0 6px 24px rgba(0,0,0,.35)</td><td>报告卡（纸面悬浮感）</td></tr>
+</table>
+<table>
+  <tr><th>z-index</th><th>层</th></tr>
+  <tr><td>41 / 40</td><td>设置抽屉 / 遮罩</td></tr>
+  <tr><td>50</td><td>原文面板、历史仓库（全屏）</td></tr>
+  <tr><td>60</td><td>@ 选人菜单</td></tr>
+  <tr><td>99</td><td>toast</td></tr>
+</table>
+
+<h2 class="sec"><span class="no">05</span>组件规范</h2>
+<p class="sec-sub">以下示例即真实观感（本页直接引用同一套 token 渲染）</p>
+
+<div class="demo">
+  <h3 style="margin-top:0">按钮</h3>
+  <div class="demo-row">
+    <button class="btn">主操作</button>
+    <button class="btn ghost">次操作</button>
+    <button class="btn tiny">小按钮</button>
+    <button class="btn tiny ghost">小次操作</button>
+  </div>
+  <p class="note" style="margin-bottom:0">一屏内<b>主按钮只出现一个</b>（当前流程的下一步）；其余一律 ghost。hover：主按钮提亮 <code>--btn-hover</code>，ghost 提字提边。</p>
+</div>
+
+<div class="demo">
+  <h3 style="margin-top:0">头像 · 气泡 · 徽章</h3>
+  <div class="demo-row" style="align-items:flex-start">
+    <div class="avatar" style="background:var(--role-chair)">主</div>
+    <div>
+      <div style="font-size:12px;color:var(--tx2);margin-bottom:5px"><span style="color:var(--purple)">主编</span> <span style="font-size:11px;color:var(--tx3);border:1px solid var(--line);border-radius:4px;padding:0 5px">第1轮</span></div>
+      <div class="bubble">各位按分工来，先抓硬伤，客套话免了。</div>
+    </div>
+  </div>
+  <div class="demo-row" style="align-items:flex-start">
+    <div class="avatar" style="background:var(--me-av)">作</div>
+    <div class="bubble me">第 3 节的样本量这块我有补充…</div>
+  </div>
+  <div class="demo-row">
+    <span class="iby" style="background:var(--role-reviewer)"><i></i>审稿人</span>
+    <span class="prio high">高</span><span class="prio mid">中</span><span class="prio low">低</span>
+    <span class="chipd">第 2 轮 · 分歧交锋</span>
+  </div>
+  <p class="note" style="margin-bottom:0">气泡半径是<b>不对称</b>的：角色气泡左上 4px（朝向头像），我方气泡镜像右上 4px。<b>角色徽章（iby）只出现在报告里</b>，群聊中身份靠头像+名字。</p>
+</div>
+
+<div class="demo">
+  <h3 style="margin-top:0">表单 · Toast</h3>
+  <div class="demo-row">
+    <input class="dd" placeholder="插话会进入群聊记录…">
+    <span id="toastd">设置已保存</span>
+  </div>
+  <p class="note" style="margin-bottom:0">输入框聚焦：边框 <code>--focus #4A5170</code>，不发光不加粗。toast 顶部居中，2.6 秒消失，不挡操作。</p>
+</div>
+
+<div class="demo">
+  <h3 style="margin-top:0">报告卡（迷你示例）</h3>
+  <div class="report">
+    <div class="rp-brandline"><span>稿见评审室 · GAOJIAN REVIEW</span><span style="margin-left:auto;letter-spacing:0">2026/11/14</span></div>
+    <div class="rp-title">审稿意见书</div>
+    <div class="rp-stats"><span>共 1 条意见</span><span><i class="dot" style="background:var(--prio-high)"></i>高 1</span><span><i class="dot" style="background:var(--prio-mid)"></i>中 0</span><span><i class="dot" style="background:var(--prio-low)"></i>低 0</span></div>
+    <div class="ihead"><span class="rp-num">01</span><span class="prio high">高</span><span class="iby" style="background:var(--role-method)"><i></i>方法论</span></div>
+    <div class="iquote">「我们控制了全部混杂变量」</div>
+    <div class="iproblem">变量表未包含先验能力，存在混淆风险。</div>
+    <div class="ifix"><b>改法</b>在 4.2 补充先验能力作为协变量，或说明不控制的理由。</div>
+  </div>
+  <p class="note" style="margin-bottom:0">结构自上而下：三色顶条 → 文书头 → 衬线标题 → 统计行 → 虚线分隔条目（序号+色签+徽章+引用+问题+改法）→ 页脚。序号 <code>01</code> 用 Georgia 衬线数字，珊瑚色。</p>
+</div>
+
+<h2 class="sec"><span class="no">06</span>文案语气</h2>
+<table>
+  <tr><th>场景</th><th>写</th><th>不写</th></tr>
+  <tr><td>按钮</td><td>开始群聊评审 / 出报告 / 复制带走</td><td>提交 / 生成报告 / 复制到剪贴板</td></tr>
+  <tr><td>提示</td><td>论文太短，先粘贴正文再开始</td><td>请输入不少于 50 字的内容</td></tr>
+  <tr><td>错误</td><td>等了 90 秒没有任何响应…点「重试」再试一次</td><td>请求超时（Error 504）</td></tr>
+  <tr><td>角色发言</td><td>群聊语气、短句、@点名、引用用「」</td><td>书面腔、"作为一名…"式开场</td></tr>
+</table>
+<p class="note">固定文案（不可改）：副标题"分歧是真问题的信号，一致是高置信度的必改项"；报告页脚"分歧是真问题的信号 · 一致是高置信度的必改项"。</p>
+
+<h2 class="sec"><span class="no">07</span>交互与动效</h2>
+<div class="rule"><b>状态变化必须平滑。</b>所有按钮/输入/列表项统一 <code>transition: .18s ease</code>（背景/边框/文字色/阴影）；主按钮按下 <code>translateY(1px)</code>——按压反馈。</div>
+<div class="rule"><b>聚焦有光晕。</b>输入框聚焦 = 边框提亮 <code>--focus</code> + <code>box-shadow: 0 0 0 3px rgba(124,110,224,.13)</code> 微光，不加粗不改尺寸（防布局跳动）。</div>
+<div class="rule"><b>滚动条隐形化。</b>窄 9px、圆角、深灰 <code>#333A49</code>、hover 才提亮；Firefox 用 <code>scrollbar-width:thin</code>。默认系统滚动条禁止出现。</div>
+<div class="rule"><b>选中即品牌。</b><code>::selection</code> 品牌紫半透明底 + 白字。</div>
+<div class="rule"><b>隆重结果配入场。</b>报告卡 <code>fadeUp .4s</code> 上浮入场；火漆印章延迟 .15s 盖下（stampIn 弹性曲线）。普通气泡不加动画（打字机已是动效）。</div>
+
+<h2 class="sec"><span class="no">08</span>Token 使用规则</h2>
+<div class="rule"><b>唯一取色处。</b>所有颜色定义在 <code>index.html :root</code>；组件样式只写 <code>var(--token)</code>。JS 内联样式同样允许 <code>var()</code>（如 <code>av.style.background='var(--me-av)'</code>）。</div>
+<div class="rule"><b>新颜色先入族。</b>要加新色：先判断属于哪个家族（灰阶/品牌/角色/状态/纸面），在 <code>:root</code> 建新 token 并在本文档补色卡，再在样式里引用。禁止样式里直接写 hex。</div>
+<div class="rule"><b>三个合理例外。</b>① logo 与 favicon 的内联 SVG（独立图形资产）② JS 调色板常量 CUSTOM_BG/CUSTOM_FG（要持久化进存档的数据）③ <code>#fff</code> 白字（深底上的反白，无歧义）。</div>
+<div class="rule"><b>改 token 即改全站。</b>换肤/调色只动 <code>:root</code>；本规范文档的色卡引用同名 token，会随之联动。</div>
+
+<p style="margin-top:44px;color:var(--tx3);font-size:12px;border-top:1px dashed var(--paper-dash);padding-top:14px">稿见 · 论文群聊评审室 — 设计规范 v1.0 · 与 index.html :root 同步维护 · 2026-11-14</p>
+</div>
+</body>
+</html>

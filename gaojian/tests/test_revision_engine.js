@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');const fs=require('node:fs');const {evaluate,docx}=require('../revision-lab.js');
+const paper='甲乙丙丁。甲乙。😀';
+const row=(start,end,after,opts={})=>({hits:[{start,end}],it:{decision:opts.decision||'采纳建议',revisionEdit:{start,end,before:opts.before??paper.slice(start,end),after,confirmed:opts.confirmed??true}}});
+assert.equal(evaluate(paper,[row(0,2,'甲')]).text,'甲丙丁。甲乙。😀');
+assert.equal(evaluate(paper,[row(0,2,'新'),row(5,7,'旧')]).text,'新丙丁。旧。😀');
+assert.equal(evaluate(paper,[row(0,2,'甲',{confirmed:false})]).text,paper);
+assert.equal(evaluate(paper,[row(0,2,'甲',{decision:'保留意见'})]).patches.length,0);
+assert.equal(evaluate(paper,[row(0,2,'甲',{before:'错误'})]).items[0].state,'定位失效');
+assert.equal(evaluate(paper,[row(0,2,'甲'),row(1,3,'丙')]).conflicts,2);
+assert.equal(evaluate(paper,[row(0,4,'甲'),row(1,2,'新'),row(3,5,'丙')]).conflicts,3);
+assert.equal(evaluate(paper,[row(0,2,''),row(2,4,'改')]).text,'改。甲乙。😀');
+assert.equal(evaluate(paper,[row(8,10,'星')]).text,'甲乙丙丁。甲乙。星');
+assert.equal(evaluate(paper,[{hits:[],it:{decision:'采纳建议'}}]).items[0].state,'定位缺失');
+(async()=>{const b=docx([{text:'测试标题',heading:true},'原文 & < > 😀','']);fs.writeFileSync(process.argv[2]||'/tmp/gj24-native.docx',Buffer.from(await b.arrayBuffer()));console.log('REVISION ENGINE + DOCX PASSED');})();

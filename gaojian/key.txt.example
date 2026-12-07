@@ -1,0 +1,3 @@
+# 把你的上游 OpenAI 兼容网关（TokenDance）API Key 替换掉下面这一行，
+# 并把本文件重命名为 key.txt（纯文本 UTF-8，只保留一行 key，勿提交公开仓库）。
+sk-your-api-key-here
